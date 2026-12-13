@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
-import { useAuth } from '../auth';
+import { useAuth } from '../useAuth';
 import type { Answer, Bounty, Comment, QuestionDetail } from '../types';
 import { BountyBadge, BountyDialog } from './BountyDialog';
 
@@ -145,11 +145,7 @@ export function QuestionDetailPage() {
             />
             {qEditing ? (
               <div className="answer-form">
-                <input
-                  value={editTitle}
-                  onChange={(e) => setEditTitle(e.target.value)}
-                  placeholder="标题"
-                />
+                <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} placeholder="标题" />
                 <textarea
                   rows={8}
                   value={editBody}

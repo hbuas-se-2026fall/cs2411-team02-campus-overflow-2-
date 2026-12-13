@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../api';
-import { useAuth } from '../auth';
+import { useAuth } from '../useAuth';
 import type { LedgerEntry, ReputationProfile } from '../types';
 
 const REF_TYPE_LABEL: Record<string, string> = {
@@ -107,49 +107,46 @@ export function ProfilePage() {
             <p className="muted">暂时没有声誉记录。</p>
           ) : (
             <>
-            <table className="board">
-              <thead>
-                <tr>
-                  <th>时间</th>
-                  <th>原因</th>
-                  <th>变动</th>
-                  <th>关联</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ledger.map((e) => (
-                  <tr key={e.id}>
-                    <td>{new Date(e.createdAt).toLocaleString('zh-CN')}</td>
-                    <td>{e.reasonLabel}</td>
-                    <td className={e.delta >= 0 ? 'delta-up' : 'delta-down'}>
-                      {e.delta >= 0 ? `+${e.delta}` : e.delta}
-                    </td>
-                    <td className="muted">
-                      {REF_TYPE_LABEL[e.refType] ?? e.refType} #{e.refId}
-                    </td>
+              <table className="board">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>原因</th>
+                    <th>变动</th>
+                    <th>关联</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            {ledgerPages > 1 && (
-              <div className="pager">
-                <button
-                  disabled={ledgerPage <= 1}
-                  onClick={() => setLedgerPage((p) => Math.max(1, p - 1))}
-                >
-                  上一页
-                </button>
-                <span className="muted">
-                  第 {ledgerPage} / {ledgerPages} 页
-                </span>
-                <button
-                  disabled={ledgerPage >= ledgerPages}
-                  onClick={() => setLedgerPage((p) => Math.min(ledgerPages, p + 1))}
-                >
-                  下一页
-                </button>
-              </div>
-            )}
+                </thead>
+                <tbody>
+                  {ledger.map((e) => (
+                    <tr key={e.id}>
+                      <td>{new Date(e.createdAt).toLocaleString('zh-CN')}</td>
+                      <td>{e.reasonLabel}</td>
+                      <td className={e.delta >= 0 ? 'delta-up' : 'delta-down'}>
+                        {e.delta >= 0 ? `+${e.delta}` : e.delta}
+                      </td>
+                      <td className="muted">
+                        {REF_TYPE_LABEL[e.refType] ?? e.refType} #{e.refId}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {ledgerPages > 1 && (
+                <div className="pager">
+                  <button disabled={ledgerPage <= 1} onClick={() => setLedgerPage((p) => Math.max(1, p - 1))}>
+                    上一页
+                  </button>
+                  <span className="muted">
+                    第 {ledgerPage} / {ledgerPages} 页
+                  </span>
+                  <button
+                    disabled={ledgerPage >= ledgerPages}
+                    onClick={() => setLedgerPage((p) => Math.min(ledgerPages, p + 1))}
+                  >
+                    下一页
+                  </button>
+                </div>
+              )}
             </>
           )}
         </section>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
-import { useAuth } from '../auth';
+import { useAuth } from '../useAuth';
 import type { Course, Page, QuestionSummary, SearchResult } from '../types';
 
 export function QuestionListPage() {
@@ -36,7 +36,14 @@ export function QuestionListPage() {
       keyword.trim() !== '' || activeTag || unanswered || sort !== 'newest' || courseId !== '' || bountyOnly;
     const course = courseId ? Number(courseId) : undefined;
     const promise = searching
-      ? api.search(keyword.trim(), { tag: activeTag, sort, unanswered, bounty: bountyOnly, courseId: course, page })
+      ? api.search(keyword.trim(), {
+          tag: activeTag,
+          sort,
+          unanswered,
+          bounty: bountyOnly,
+          courseId: course,
+          page,
+        })
       : api.questions(page, course);
     promise
       .then((r) => {

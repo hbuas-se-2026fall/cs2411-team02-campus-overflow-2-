@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { useAuth } from '../auth';
+import { useAuth } from '../useAuth';
 import type { Course, CourseMember } from '../types';
 
 const COURSE_ROLE_LABEL: Record<string, string> = {
@@ -54,9 +54,9 @@ export function CoursesPage() {
     api
       .assignCourseRole(courseId, userId, role)
       .then(() =>
-        api.courseMembers(courseId).then((members) =>
-          setMembersByCourse((m) => ({ ...m, [courseId]: members })),
-        ),
+        api
+          .courseMembers(courseId)
+          .then((members) => setMembersByCourse((m) => ({ ...m, [courseId]: members }))),
       )
       .then(() => refresh())
       .catch((e) => setError(e.message));
@@ -81,21 +81,9 @@ export function CoursesPage() {
       {canCreate &&
         (creating ? (
           <div className="answer-form">
-            <input
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              placeholder="课程号，如 CS2411"
-            />
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="课程名称"
-            />
-            <input
-              value={term}
-              onChange={(e) => setTerm(e.target.value)}
-              placeholder="学期，如 2026 秋"
-            />
+            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="课程号，如 CS2411" />
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="课程名称" />
+            <input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="学期，如 2026 秋" />
             <div className="actions">
               <button className="primary" onClick={createCourse}>
                 创建课程
@@ -154,7 +142,7 @@ export function CoursesPage() {
                                 ))}
                               </select>
                             ) : (
-                              COURSE_ROLE_LABEL[m.role] ?? m.role
+                              (COURSE_ROLE_LABEL[m.role] ?? m.role)
                             )}
                           </td>
                         </tr>
