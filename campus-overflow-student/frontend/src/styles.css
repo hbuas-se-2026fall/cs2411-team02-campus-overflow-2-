@@ -358,6 +358,10 @@ button.danger {
 .error {
   color: var(--danger);
 }
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
 
 /* 悬赏与模态框（S4 增强） */
 .bounty {
