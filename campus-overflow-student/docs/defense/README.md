@@ -10,7 +10,7 @@
 | D1 | 仓库与 CI 说明 | `.github/workflows/`、`docs/adr/*` | 待补（原草稿已删除） |
 | D2 | 部署与运行（本地 + 容器） | `docs/ops/operations-manual-v1.0.md` | 已入库（线上 URL 待补） |
 | D3 | 架构与领域设计 | `docs/storming/*`、`docs/adr/*` | 已入库 |
-| D4 | 测试报告 | — | 待补（原草稿已删除，需提交 PDF） |
+| D4 | 测试报告 | `campus-overflow-student/docs/defense/D4-测试报告.pdf` | 已入库 |
 | D5 | Git 协作报告 | — | 待补（原草稿已删除） |
 | D6 | 现场演示脚本 | `campus-overflow-student/docs/defense/D6-演示脚本.md` | 已入库（录屏待补） |
 | D7 | 源码、标签与部署清单 | `.github/workflows/`、根目录 `docker-compose.yml` | 已入库（`v1.0-final` 标签待打） |
