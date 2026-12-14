@@ -25,6 +25,36 @@ export interface Me {
   courses: { id: number; code: string; name: string; term: string; teacherName: string }[];
 }
 
+export interface Course {
+  id: number;
+  code: string;
+  name: string;
+  term: string;
+  teacherId: number;
+  teacherName: string;
+  myRole?: string | null;
+}
+export interface CourseMember {
+  userId: number;
+  displayName: string;
+  role: string;
+}
+export interface AdminUser {
+  id: number;
+  maskedUsername: string;
+  displayName: string;
+  role: Role;
+  verified: boolean;
+  college?: string;
+  className?: string;
+  createdAt: string;
+}
+export interface ReputationMismatch {
+  userId: number;
+  accountReputation: number;
+  ledgerSum: number;
+}
+
 export interface QuestionSummary {
   id: number;
   title: string;
@@ -105,6 +135,16 @@ export interface ReputationProfile {
   availablePoints?: number;
   frozenPoints?: number;
   badges: { code: string; name: string; description: string; awardedAt: string }[];
+}
+
+export interface LedgerEntry {
+  id: number;
+  reason: string;
+  reasonLabel: string;
+  delta: number;
+  refType: string;
+  refId: number;
+  createdAt: string;
 }
 
 export interface Bounty {
