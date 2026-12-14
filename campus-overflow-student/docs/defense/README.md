@@ -1,19 +1,19 @@
 # 答辩材料索引（D1–D9）
 
 > 对应《团队项目答辩资料》要求。状态口径：**已入库** = 本目录内可直接查看；**待补** = 需人工截图/签字后放入。
-> 最后核验：2026-12-07（对应 main HEAD `837f0ce`）。
+> 最后核验：2026-12-14（对应 develop `23a9973`）。
 
 ## 状态总表
 
 | 编号 | 材料 | 仓库内位置 | 状态 |
 | --- | --- | --- | --- |
-| D1 | 仓库与 CI 说明 | `docs/defense/d1-仓库与CI.md` | 已入库 |
+| D1 | 仓库与 CI 说明 | `.github/workflows/`、`docs/adr/*` | 待补（原草稿已删除） |
 | D2 | 部署与运行（本地 + 容器） | `docs/ops/operations-manual-v1.0.md` | 已入库（线上 URL 待补） |
 | D3 | 架构与领域设计 | `docs/storming/*`、`docs/adr/*` | 已入库 |
-| D4 | 测试报告 | `docs/defense/d4-测试报告.md` | 已入库（覆盖率需 CI 复跑截图） |
-| D5 | Git 协作报告 | `docs/defense/d5-git协作报告.md` | 已入库 |
-| D6 | 现场演示脚本 | `docs/submissions/demo-script.md` + 本目录勘误 | 已入库（需按勘误更正） |
-| D7 | 源码、标签与部署清单 | `docs/defense/d1-仓库与CI.md` §5 | 已入库（`v1.0-final` 标签待打） |
+| D4 | 测试报告 | — | 待补（原草稿已删除，需提交 PDF） |
+| D5 | Git 协作报告 | — | 待补（原草稿已删除） |
+| D6 | 现场演示脚本 | `docs/submissions/demo-script.md` | 待补（需补录屏） |
+| D7 | 源码、标签与部署清单 | `.github/workflows/`、根目录 `docker-compose.yml` | 已入库（`v1.0-final` 标签待打） |
 | D8 | 个人贡献声明（4 份） | `docs/defense/individual/` | 1 份已填，3 份待本人填写 |
 | D9 | 同伴互评表（4 份） | `docs/defense/peer-review/` | 模板已入库，待填写 |
 
