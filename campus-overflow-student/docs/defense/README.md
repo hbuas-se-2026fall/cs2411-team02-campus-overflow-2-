@@ -12,7 +12,7 @@
 | D3 | 架构与领域设计 | `docs/storming/*`、`docs/adr/*` | 已入库 |
 | D4 | 测试报告 | — | 待补（原草稿已删除，需提交 PDF） |
 | D5 | Git 协作报告 | — | 待补（原草稿已删除） |
-| D6 | 现场演示脚本 | `docs/submissions/demo-script.md` | 待补（需补录屏） |
+| D6 | 现场演示脚本 | `campus-overflow-student/docs/defense/D6-演示脚本.md` | 已入库（录屏待补） |
 | D7 | 源码、标签与部署清单 | `.github/workflows/`、根目录 `docker-compose.yml` | 已入库（`v1.0-final` 标签待打） |
 | D8 | 个人贡献声明（4 份） | `docs/defense/individual/` | 1 份已填，3 份待本人填写 |
 | D9 | 同伴互评表（4 份） | `docs/defense/peer-review/` | 模板已入库，待填写 |
