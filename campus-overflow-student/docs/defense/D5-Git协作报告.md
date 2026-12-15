@@ -1,6 +1,6 @@
 # Git 协作报告（D5）
 
-> 团队：02 六边形小队 ｜ 仓库：<https://github.com/hbuas-se-2026fall/cs2411-team02-campus-overflow-2-> ｜ 统计时间：2026-12-15
+> 团队：02 book思议小组 ｜ 仓库：<https://github.com/hbuas-se-2026fall/cs2411-team02-campus-overflow-2-> ｜ 统计时间：2026-12-15
 
 协作报告用仓库数据说明团队如何分工、评审和合并代码，也是核验个人技术贡献的主要依据。
 
@@ -99,7 +99,7 @@ main 分支：
 | 6 | Vespersea | yuhe435648700@qq.com |
 | 1 | youngbv | pixrin6@outlook.com |
 
-注：Vesper 和 Vespersea 为同一人的两个 Git 配置（吴超阳），youngbv 的两个邮箱也为同一人。合并后实际为 4 名团队成员。
+注：Vesper 和 Vespersea 为同一人的两个 Git 配置（蔡锦莉），youngbv 的两个邮箱也为同一人（吴超阳）。合并后实际为 4 名团队成员。
 
 ### 2. 已合并 PR 按作者统计
 
