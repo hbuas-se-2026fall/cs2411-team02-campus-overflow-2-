@@ -1,7 +1,7 @@
 # Git 统计数据
 
 > 统计时间：2026-12-15
-> 数据来源：本地 Git 仓库（origin + target 远程已同步）
+> 数据来源：GitHub CLI (`gh`) + 本地 Git 仓库
 > 仓库：https://github.com/hbuas-se-2026fall/cs2411-team02-campus-overflow-2-
 
 ---
@@ -38,22 +38,36 @@
 
 ---
 
-## （二）已合并 PR 按合并者统计
+## （二）已合并 PR 按作者统计
 
-命令：`git log main --merges --pretty=format:'%an' --grep="Merge pull request"`
+命令：`gh pr list --repo hbuas-se-2026fall/cs2411-team02-campus-overflow-2- --state merged --limit 500 --json author --jq '.[].author.login'`
 
-| 合并次数 | 合并者 | 角色 |
-|----------|--------|------|
-| 23 | Vespersea | PO（吴超阳） |
-| 10 | zyxd336 | SM（张宇轩） |
-| 4 | ty666-lang | Dev（唐颖） |
-| 3 | youngbv | Dev（杨博文） |
+| PR 数 | 作者 | 角色 |
+|-------|------|------|
+| 31 | youngbv | Dev（杨博文） |
+| 13 | ty666-lang | Dev（唐颖） |
+| 11 | Vespersea | PO（吴超阳） |
+| 6 | zyxd336 | SM（张宇轩） |
 
-**合计：40 个 PR 已合并到 main**
+**合计：61 个 PR 已合并**
 
 ---
 
-## （三）按日期统计提交分布
+## （三）每人 Review 次数
+
+命令：逐个 PR 调用 `gh api repos/{owner}/{repo}/pulls/{number}/reviews --jq '.[].user.login'`
+
+| Review 次数 | 评审人 | 角色 |
+|-------------|--------|------|
+| 17 | zyxd336 | SM（张宇轩） |
+| 13 | Vespersea | PO（吴超阳） |
+| 11 | youngbv | Dev（杨博文） |
+
+**合计：41 次 Review**
+
+---
+
+## （四）按日期统计提交分布
 
 命令：`git log --no-merges --date=short --pretty=format:'%ad' main`
 
@@ -78,7 +92,7 @@
 
 ---
 
-## （四）PR 明细（main 分支）
+## （五）PR 明细（main 分支）
 
 | PR # | 合并者 | 来源分支 | 说明 |
 |------|--------|----------|------|
