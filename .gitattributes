@@ -1,0 +1,8 @@
+# 二进制资源，禁止换行符转换与 diff 文本处理
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
